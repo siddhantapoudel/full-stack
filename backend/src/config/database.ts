@@ -2,7 +2,9 @@ import { MongooseError } from "mongoose";
 
 const mongoose = require('mongoose');
 
-const db = mongoose.connect('mongodb://127.0.0.1:27017/sid-user-dev', {
+const DB_CONNECTION = process.env.DATABASE_URL
+
+const db = mongoose.connect(DB_CONNECTION, {
     useNewUrlParser: true,
     useUnifiedTopology: true,
 }).
