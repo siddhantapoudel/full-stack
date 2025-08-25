@@ -37,11 +37,11 @@ function mainExec() {
     app.use(cookieParser());
 
     // Custom logger middleware
-app.use((req, res, next) => {
-  const now = new Date().toISOString();
-  console.log(`[${now}] ${req.method} ${req.url}`);
-  next(); // Important to call next to proceed to the next middleware
-});
+    app.use((req, res, next) => {
+        const now = new Date().toISOString();
+        console.log(`[${now}] ${req.method} ${req.url}`);
+        next(); // Important to call next to proceed to the next middleware
+    });
 
 
     app.use(router)
