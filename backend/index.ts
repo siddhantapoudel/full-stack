@@ -3,15 +3,17 @@ import dotenv from "dotenv"
 const cookieParser = require('cookie-parser');
 import cors from "cors"
 import router from "./src/routes"
+dotenv.config();
 const mongoose = require('mongoose');
 
+const DB_CONNECTION = process.env.DATABASE_URL
 
 const corsOptions = {
     origin: "http://localhost:5173"
 }
 
 // should be in config/databse.ts
-mongoose.connect('mongodb://127.0.0.1:27017/sid-user-dev', {
+mongoose.connect(DB_CONNECTION, {
     useNewUrlParser: true,
     useUnifiedTopology: true,
 }).
@@ -22,8 +24,6 @@ then(() => {
 catch((error: any) => {
     console.error('Error connecting to MongoDB:', error);
 });
-
-dotenv.config();
 
 
 
