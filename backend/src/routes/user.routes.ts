@@ -8,8 +8,8 @@ const userRouter = Router();
 const userController = new UserController()
 
 userRouter.post("/",userController.registerUser)
+userRouter.get('/test', (req:Request,res:Response,next: NextFunction)=>{return res.status(200).json({status:"Su ccessful"})})
 userRouter.get('/:id',[authMiddleware], userController.getUserById)
 
-userRouter.get('/test', (req:Request,res:Response,next: NextFunction)=>{return res.status(200).json({status:"Su ccessful"})})
 
 export default userRouter
