@@ -11,6 +11,8 @@ export class AuthController {
         try {
             const data = req.body;
 
+            console.log("login data", data)
+
             const {error,value} = loginSchema.validate(data);
 
             if(error) return res.status(400).json({success: false, message: "Bad Request"})

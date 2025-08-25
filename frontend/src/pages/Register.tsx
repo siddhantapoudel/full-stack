@@ -29,6 +29,7 @@ export default function Register() {
       <Form method="post" replace>
         <input name="email" placeholder="Email" required />
         <input name="password" type="password" placeholder="Password" required />
+        <input name="name" type="text" placeholder="Name" required />
         <button type="submit">Register</button>
       </Form>
     </div>

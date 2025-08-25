@@ -1,9 +1,10 @@
-import { MongooseError } from "mongoose"
-import { IUser } from "../types/user.types"
-import userModels from "../models/user.models"
-import bcrypt from "bcrypt"
 
-const User = require("../models/user.models")
+import { IUser } from "../types/user.types"
+import User from "../models/user.models"
+import bcrypt from "bcryptjs"
+// import User from "../models/user.models"
+
+// const User = require("../models/user.models")
 
 
 export const createUser = async (user: IUser) => {
@@ -12,7 +13,7 @@ export const createUser = async (user: IUser) => {
         if (!findUser) throw new Error("User already exists");
         const salt = await bcrypt.genSalt(10);
         const hashedPassword = await bcrypt.hash(user.password, salt);
-        const newUserInstance = new userModels({...user, password: hashedPassword});
+        const newUserInstance = new User({...user, password: hashedPassword});
         const newUser = newUserInstance.save();
         return newUser;
     } catch (error: any) {
@@ -24,7 +25,7 @@ export const createUser = async (user: IUser) => {
 
 export const getUser = async (id: string) => {
      try {
-       const findUser = userModels.findById(id);
+       const findUser = User.findById(id);
        return findUser;
     } catch (error: any) {
         // todo handle this error

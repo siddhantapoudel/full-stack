@@ -2,7 +2,7 @@
 import axios, { AxiosError } from 'axios';
 
 const api = axios.create({
-  baseURL: 'http://localhost:5000', // change for your backend
+  baseURL: 'http://localhost:3000', // change for your backend
   withCredentials: true,            // send httpOnly cookies
 });
 
